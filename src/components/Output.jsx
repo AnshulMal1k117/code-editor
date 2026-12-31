@@ -9,18 +9,25 @@ const Output = ({ editorRef, language }) => {
   const [isError, setIsError] = useState(false);
 
   const runCode = async () => {
-    const sourceCode = editorRef.current.getValue();
+    const sourceCode = editorRef.current?.getValue();
     if (!sourceCode) return;
+
     try {
       setIsLoading(true);
       const { run: result } = await executeCode(language, sourceCode);
-      setOutput(result.output.split("\n"));
-      result.stderr ? setIsError(true) : setIsError(false);
+      const text = result?.output ?? "";
+      setOutput(text ? text.split("\n") : ["(No output)"]);
+      setIsError(
+        Boolean(result?.stderr) ||
+          (typeof result?.code === "number" && result.code !== 0)
+      );
     } catch (error) {
-      console.log(error);
       toast({
-        title: "An error occurred.",
-        description: error.message || "Unable to run code",
+        title: "Execution failed",
+        description:
+          error.response?.data?.message ||
+          error.message ||
+          "Unable to run code",
         status: "error",
         duration: 6000,
       });
@@ -45,7 +52,11 @@ const Output = ({ editorRef, language }) => {
       </Button>
       <Box
         height="75vh"
-        p={2}
+        p={3}
+        overflowY="auto"
+        fontFamily="mono"
+        fontSize="sm"
+        whiteSpace="pre-wrap"
         color={isError ? "red.400" : ""}
         border="1px solid"
         borderRadius={4}

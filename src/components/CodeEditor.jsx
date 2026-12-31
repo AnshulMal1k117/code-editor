@@ -7,22 +7,22 @@ import Output from "./Output";
 
 const CodeEditor = () => {
   const editorRef = useRef();
-  const [value, setValue] = useState("");
   const [language, setLanguage] = useState("javascript");
+  const [value, setValue] = useState(CODE_SNIPPETS.javascript);
 
   const onMount = (editor) => {
     editorRef.current = editor;
     editor.focus();
   };
 
-  const onSelect = (language) => {
-    setLanguage(language);
-    setValue(CODE_SNIPPETS[language]);
+  const onSelect = (nextLanguage) => {
+    setLanguage(nextLanguage);
+    setValue(CODE_SNIPPETS[nextLanguage] ?? "");
   };
 
   return (
     <Box>
-      <HStack spacing={4}>
+      <HStack spacing={4} align="stretch">
         <Box w="50%">
           <LanguageSelector language={language} onSelect={onSelect} />
           <Editor
@@ -34,10 +34,9 @@ const CodeEditor = () => {
             height="75vh"
             theme="vs-dark"
             language={language}
-            defaultValue={CODE_SNIPPETS[language]}
             onMount={onMount}
             value={value}
-            onChange={(value) => setValue(value)}
+            onChange={(nextValue) => setValue(nextValue ?? "")}
           />
         </Box>
         <Output editorRef={editorRef} language={language} />
