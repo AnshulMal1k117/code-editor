@@ -7,6 +7,15 @@ export const LANGUAGE_VERSIONS = {
   php: "8.2.3",
 };
 
+export const LANGUAGE_META = {
+  javascript: { label: "JavaScript", filename: "main.js", monacoLanguage: "javascript" },
+  typescript: { label: "TypeScript", filename: "main.ts", monacoLanguage: "typescript" },
+  python: { label: "Python", filename: "main.py", monacoLanguage: "python" },
+  java: { label: "Java", filename: "Main.java", monacoLanguage: "java" },
+  csharp: { label: "C#", filename: "Program.cs", monacoLanguage: "csharp" },
+  php: { label: "PHP", filename: "index.php", monacoLanguage: "php" },
+};
+
 export const CODE_SNIPPETS = {
   javascript: `function add(a, b) {\n  return a + b;\n}\n\nconsole.log("Sum:", add(2, 3));\n`,
   typescript: `type Point = {\n  x: number;\n  y: number;\n};\n\nfunction formatPoint(point: Point): string {\n  return \`(\${point.x}, \${point.y})\`;\n}\n\nconsole.log(formatPoint({ x: 3, y: 4 }));\n`,
